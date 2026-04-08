@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Validador de Certificados | Gesconvial</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic|Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- ETmodules -->
+    <style>
+        @font-face {
+            font-family: 'ETmodules';
+            src: url('https://certificados.gesconvial.com.pe/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.eot');
+            src: url('https://certificados.gesconvial.com.pe/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.eot?#iefix') format('embedded-opentype'),
+                 url('https://certificados.gesconvial.com.pe/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.woff') format('woff'),
+                 url('https://certificados.gesconvial.com.pe/wp-content/themes/Divi/core/admin/fonts/modules/all/modules.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        .et-pb-icon, .btn-conoce-mas:after, .btn-descargar:before {
+            font-family: 'ETmodules' !important;
+        }
+    </style>
+    <style>
+        /* ========== ESTILOS BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', Helvetica, Arial, Lucida, sans-serif;
+            font-size: 14px;
+            color: #002d5e;
+            line-height: 1.7em;
+            transition: background-color 0.3s ease, background-image 0.3s ease;
+            overflow-x: hidden;
+        }
+        /* Fondo para estado de búsqueda */
+        body.busqueda {
+            background: linear-gradient(to right, #003366, #660033);
+        }
+        /* Fondo para estado de certificado */
+        body.certificado {
+            background-color: #f8f8f8;
+        }
+        .container {
+            width: 80%;
+            max-width: 1080px;
+            margin: auto;
+            position: relative;
+        }
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* HEADER (con ajuste para acercar menú al logo en escritorio) */
+        #main-header {
+            background-color: #fff;
+            width: 100%;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: relative;
+            z-index: 99999;
+        }
+        .logo_container {
+            display: inline-block;
+        }
+        #logo {
+            max-height: 54%;
+            width: auto;
+            vertical-align: middle;
+        }
+        #et-top-navigation {
+            float: right;
+            margin-top: 10px;
+        }
+        #top-menu-nav {
+            display: inline-block;
+        }
+        #top-menu {
+            list-style: none;
+        }
+        #top-menu li {
+            display: inline-block;
+            padding-right: 22px;
+        }
+        #top-menu li a {
+            color: #002d5e;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        #top-menu li a:hover {
+            color: #df0034;
+        }
+
+        /* Para pantallas de escritorio: acercar menú al logo */
+        @media (min-width: 981px) {
+            #main-header .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .logo_container {
+                display: block;
+                float: none;
+            }
+            #et-top-navigation {
+                float: none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        }
+
+        /* SECCIÓN DE BIENVENIDA (solo visible en búsqueda) */
+        .welcome-section {
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+        }
+        .welcome-section h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        .welcome-section p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        /* SECCIÓN DE BÚSQUEDA */
+        .search-section {
+            text-align: center;
+            margin: 40px auto 30px;
+            padding: 0 20px;
+        }
+        .search-section h2 {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .input-wrapper {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .input-code {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 50px;
+            padding: 14px 120px 14px 25px;
+            font-size: 1rem;
+            font-family: monospace;
+            outline: none;
+            transition: 0.2s;
+            color: #002d5e;
+        }
+        .input-code:focus {
+            border-color: #E10034;
+            box-shadow: 0 0 0 2px rgba(225,0,52,0.2);
+        }
+        .btn-verify {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: #003366;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-verify:hover {
+            background: #002244;
+        }
+        .mensaje-error {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #ffaaaa;
+            font-weight: 500;
+        }
+
+        /* ========== ESTILOS DEL CERTIFICADO (marco rojo expandible) ========== */
+        .certificado-container {
+            display: none;
+            margin-bottom: 50px;
+        }
+        .certificado-container.activo {
+            display: block;
+        }
+        .et_pb_with_border {
+            border: 1px solid #E10034;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0px 2px 18px 0px rgba(225,0,52,0.1);
+            background: #f8f8f8;
+            width: 80%;
+            max-width: 1400px;
+            margin: 20px auto;
+        }
+        .et_pb_row_1_tb_body {
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .et_pb_column_1_2 {
+            width: 47.25%;
+            margin-right: 5.5%;
+            float: left;
+        }
+        .et_pb_column_1_2:last-child {
+            margin-right: 0;
+        }
+        .et_pb_image_0_tb_body {
+            margin: 20px;
+            text-align: left;
+        }
+        .et_pb_image_0_tb_body img {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 15px 15px 18px -6px rgba(0,45,94,0.15);
+        }
+        .et_pb_text_2_tb_body h1 {
+            font-weight: 700;
+            color: #E10034;
+            font-size: clamp(1rem, 5vw, 1.8rem);
+            margin-bottom: 20px;  /* Aumentado */
+            white-space: nowrap;
+        }
+        @media (max-width: 480px) {
+            .et_pb_text_2_tb_body h1 {
+                white-space: normal;
+                font-size: 1rem;
+            }
+        }
+        .et_pb_text_3_tb_body {
+            font-weight: 700;
+            font-size: 30px;
+            color: #002D5E;
+            margin-bottom: 20px;  /* Aumentado */
+        }
+        .et_pb_divider {
+            margin: 15px 0 20px;  /* Más espacio arriba y abajo */
+            position: relative;
+        }
+        .et_pb_divider:before {
+            content: "";
+            width: 100%;
+            height: 1px;
+            border-top: 1px solid #e10034;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .et_pb_text_4_tb_body {
+            background-color: #E10034;
+            border-radius: 2px;
+            padding: 5px 15px;
+            display: inline-block;
+            margin-bottom: 20px;  /* Aumentado */
+            margin-top: 5px;
+            box-shadow: 0px 12px 18px -6px rgba(0,0,0,0.3);
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+        .et_pb_text_5_tb_body {
+            font-weight: 600;
+            font-size: 22px;
+            line-height: 1.4;
+            color: #002D5E;
+            margin-bottom: 15px;
+        }
+        .et_pb_text_6_tb_body {
+            font-weight: 300;
+            font-size: 18px;
+            color: #002D5E;
+            margin-bottom: 20px;  /* Aumentado */
+        }
+        .btn-conoce-mas {
+            color: #E10034 !important;
+            font-size: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px 0 20px 0;  /* Separación inferior */
+        }
+        .btn-conoce-mas:after {
+            content: "➔";
+            margin-left: 0.3em;
+            font-family: ETmodules;
+        }
+        .et_pb_blurb_0_tb_body {
+            margin-bottom: 5px;
+            color: #002D5E;
+        }
+        .et_pb_blurb_content {
+            max-width: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .et_pb_main_blurb_image {
+            width: 32px;
+            margin-right: 10px;
+        }
+        .et-pb-icon {
+            font-size: 17px;
+            color: #E10034;
+            font-family: ETmodules;
+        }
+        .et_pb_blurb_container h4 {
+            font-size: 16px;
+            color: #002D5E;
+            margin: 0;
+        }
+        .et_pb_text_7_tb_body {
+            font-weight: 300;
+            font-size: 18px;
+            color: #002D5E;
+            margin-bottom: 25px;  /* Aumentado */
+        }
+        .btn-descargar {
+            background-image: linear-gradient(45deg, #e10034 0%, #521749 100%);
+            border-radius: 25px;
+            color: #FFFFFF !important;
+            font-size: 18px;
+            padding: 0.7rem 1.8rem;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0px 12px 18px -6px rgba(0,45,94,0.3);
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-descargar:before {
+            content: "⬇";
+            margin-right: 0.5em;
+            font-family: ETmodules;
+        }
+        .btn-back-search {
+            background: #002d5e;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .btn-back-search:hover {
+            background: #521749;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            margin: 20px auto 10px;
+            padding: 0 20px;
+            max-width: 1080px;
+            font-size: 14px;
+            color: #002d5e;
+        }
+        .breadcrumb a {
+            color: #E10034;
+            text-decoration: none;
+        }
+        .breadcrumb i {
+            margin: 0 5px;
+            color: #002d5e;
+        }
+
+        /* FOOTER */
+        .footer-section {
+            background: linear-gradient(45deg, #002d5e 0%, #521749 100%);
+            padding: 50px 0;
+        }
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            width: 96%;
+            max-width: 1500px;
+            margin: auto;
+            padding: 0 10px;
+        }
+        .footer-col {
+            width: 31%;
+            margin-right: 3.5%;
+            float: left;
+        }
+        .footer-col:last-child {
+            margin-right: 0;
+        }
+        .footer-logo {
+            max-width: 280px;
+            margin-bottom: 20px;
+        }
+        .footer-logo img {
+            max-width: 100%;
+        }
+        .footer-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 16px;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+        .footer-contact {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 16px;
+            color: #FFFFFF;
+            line-height: 1.8;
+        }
+        .footer-contact img {
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        .footer-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 16px;
+        }
+        .footer-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-links a:hover {
+            color: #FF822A;
+        }
+        .footer-links p {
+            margin-bottom: 8px;
+        }
+        .social-icons {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .social-icons li {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        .social-icons li a {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            line-height: 40px;
+            transition: 0.3s;
+        }
+        .social-icons li a:hover {
+            background-color: #FF822A;
+        }
+        .social-icons li a i {
+            color: white;
+            font-size: 20px;
+            vertical-align: middle;
+        }
+        .copyright {
+            background-color: #002249;
+            padding: 8px 0;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 14px;
+            color: #E6EAEF;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .et_pb_column_1_2 { width: 100%; margin-right: 0; margin-bottom: 30px; }
+            .et_pb_row_1_tb_body { padding: 30px; }
+            .footer-col { width: 100%; margin-right: 0; margin-bottom: 30px; }
+            .footer-row { flex-direction: column; }
+            .welcome-section h1 { font-size: 1.8rem; }
+            .welcome-section p { font-size: 1rem; }
+        }
+        @media (max-width: 767px) {
+            .et_pb_row_1_tb_body { padding: 20px; }
+            .et_pb_text_3_tb_body { font-size: 23px; }
+            .btn-descargar { font-size: 16px; width: 100%; text-align: center; }
+            .container { width: 90%; }
+            #top-menu li { display: block; padding: 5px 0; }
+            #et-top-navigation { float: none; text-align: center; margin-top: 20px; }
+            .logo_container { text-align: center; display: block; }
+            .search-section h2 { font-size: 1.4rem; }
+            .welcome-section h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body class="busqueda">
+<div id="page-container">
+    <header id="main-header">
+        <div class="container clearfix">
+            <div class="logo_container">
+                <a href="#" id="logoLink">
+                    <img src="https://certificados.gesconvial.com.pe/wp-content/uploads/2023/12/Logo-Gesconvial.png" width="250" height="60" alt="Gesconvial" id="logo">
+                </a>
+            </div>
+            <div id="et-top-navigation">
+                <nav id="top-menu-nav">
+                    <ul id="top-menu">
+                        <li><a href="#" id="menuCertificados">CERTIFICADOS</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div id="et-main-area">
+        <!-- SECCIÓN DE BÚSQUEDA -->
+        <div id="searchSection">
+            <div class="welcome-section">
+                <h1>Bienvenido a nuestro servicio de verificación de certificados</h1>
+                <p>Introduce el código alfanumérico único que se encuentra en el certificado en el campo de búsqueda a continuación.</p>
+            </div>
+            <div class="search-section">
+                <h2>Validar certificado</h2>
+                <div class="input-wrapper">
+                    <input type="text" class="input-code" id="codigoInput" placeholder="" autocomplete="off">
+                    <button class="btn-verify" id="verificarBtn">Buscar</button>
+                </div>
+                <div id="mensajeValidacion" class="mensaje-error"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DEL CERTIFICADO -->
+        <div id="certificadoDinamico" class="certificado-container">
+            <div class="breadcrumb">
+                <a href="#" id="breadInicio">Inicio</a> <i class="fa-solid fa-angle-right"></i> <span id="breadcrumbCode">Certificado</span>
+            </div>
+            <div id="certificadoContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-section">
+            <div class="footer-row">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="https://certificados.gesconvial.com.pe/wp-content/uploads/2023/12/Logo-Gesconvial_blanco.png" alt="Gesconvial" width="333" height="80">
+                    </div>
+                    <div class="footer-text">
+                        <p>Plataforma educativa especializada en cursos de Ingeniería y Arquitectura. Compartimos experiencias y conocimientos de profesionales de gran trayectoria.</p>
+                    </div>
+                    <div class="footer-contact">
+                        <p><img src="https://proyectosgvr.com/wp-content/uploads/2022/03/Llamada.svg" width="16" height="16" alt=""> +51 930 257 450</p>
+                        <p><img src="https://proyectosgvr.com/wp-content/uploads/2022/03/Correo.svg" width="16" height="16" alt=""> informes@gesconvial.com.pe</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-title">NAVEGA</div>
+                    <div class="footer-links">
+                        <p><i class="fa-solid fa-angle-right"></i> <a href="https://gesconvial.com.pe/">Inicio</a></p>
+                        <p><i class="fa-solid fa-angle-right"></i> <a href="https://gesconvial.com.pe/courses/">Nuestros Cursos</a></p>
+                        <p><i class="fa-solid fa-angle-right"></i> <a href="https://gesconvial.com.pe/webinars/">Webinars Gratis</a></p>
+                        <p><i class="fa-solid fa-angle-right"></i> <a href="https://gesconvial.com.pe/nosotros/">Nosotros</a></p>
+                    </div>
+                    <div class="footer-title" style="margin-top:20px;">SÍGUENOS</div>
+                    <ul class="social-icons">
+                        <li><a href="https://www.youtube.com/@gesconvial2022" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                        <li><a href="https://www.facebook.com/Gesconvial.capacitaciones" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://www.instagram.com/gesconvial/" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="https://www.linkedin.com/company/81806078" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-title">AVISOS LEGALES</div>
+                    <div class="footer-links">
+                        <p><i class="fa-solid fa-angle-right"></i> <a href="https://gesconvial.com.pe/terminos-y-condiciones/">Términos y Condiciones</a></p>
+                        <p><i class="fa-solid fa-angle-right"></i> <a href="https://gesconvial.com.pe/politicas-de-privacidad/">Política de Privacidad</a></p>
+                        <p><i class="fa-solid fa-book-open"></i> <a href="https://gesconvial.com.pe/libro-de-reclamaciones/">Libro de Reclamaciones</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            Copyright Ⓒ 2023 Gesconvial. Todos los derechos reservados.
+        </div>
+    </footer>
+</div>
+
+<script>
+    // BASE DE DATOS COMPLETA DE CERTIFICADOS
+    const certificadosDB = {
+        "MEE-G5-14": {
+            nombre: "Franco Checa Paz",
+            curso: "Metrados en Edificaciones",
+            descripcion: "El participante aprenderá a calcular los metrados haciendo uso del Reglamento Nacional de Edificaciones según las especificaciones técnicas del proyecto, este incluye las especialidades: Estructuras, Arquitectura, Instalaciones eléctricas e Instalaciones sanitarias en una edificación siguiendo la secuencia de procesos constructivos.",
+            fecha: "14/06/2024",
+            imagen: "https://certificados.gesconvial.com.pe/wp-content/uploads/2024/06/MEE-G5-14-JPG.jpg",
+            linkCurso: "https://gesconvial.com.pe/courses/metrados-en-edificaciones-abril-2024/",
+            linkDescarga: "https://drive.google.com/uc?export=download&id=1Dy0t2JBuUpBkWsQZVLOyOZIyd2M6pB1E"
+        },
+        "CERT-002": {
+            nombre: "María Gómez López",
+            curso: "Diseño Estructural Avanzado",
+            descripcion: "Curso especializado en diseño de estructuras de concreto armado y acero, aplicando normativa peruana. Incluye modelamiento y análisis sísmico.",
+            fecha: "30/11/2024",
+            imagen: "https://certificados.gesconvial.com.pe/wp-content/uploads/2024/06/MEE-G5-14-JPG.jpg",
+            linkCurso: "https://gesconvial.com.pe/courses/diseno-estructural-avanzado/",
+            linkDescarga: "https://drive.google.com/uc?export=download&id=1EjemploFileID"
+        }
+    };
+
+    // Elementos DOM
+    const searchSection = document.getElementById('searchSection');
+    const certificadoContainer = document.getElementById('certificadoDinamico');
+    const certificadoContent = document.getElementById('certificadoContent');
+    const inputCodigo = document.getElementById('codigoInput');
+    const btnVerificar = document.getElementById('verificarBtn');
+    const mensajeDiv = document.getElementById('mensajeValidacion');
+    const menuCert = document.getElementById('menuCertificados');
+    const breadcrumbCode = document.getElementById('breadcrumbCode');
+    const breadInicio = document.getElementById('breadInicio');
+
+    function setBodyBackground(state) {
+        const body = document.body;
+        if (state === 'busqueda') {
+            body.classList.remove('certificado');
+            body.classList.add('busqueda');
+        } else {
+            body.classList.remove('busqueda');
+            body.classList.add('certificado');
+        }
+    }
+
+    function mostrarCertificado(codigo) {
+        const data = certificadosDB[codigo];
+        if (data) {
+            breadcrumbCode.textContent = codigo;
+            certificadoContent.innerHTML = `
+                <div class="et_pb_with_border et_pb_row_1_tb_body">
+                    <div class="et_pb_column et_pb_column_1_2">
+                        <div class="et_pb_image_0_tb_body">
+                            <img src="${data.imagen}" alt="Certificado" width="843" height="596">
+                        </div>
+                    </div>
+                    <div class="et_pb_column et_pb_column_1_2">
+                        <div class="et_pb_text_2_tb_body"><h1>Certificado oficial acreditado a:</h1></div>
+                        <div class="et_pb_text_3_tb_body">${data.nombre}</div>
+                        <div class="et_pb_divider"><div class="et_pb_divider_internal"></div></div>
+                        <div class="et_pb_text_4_tb_body"><p>CURSO ESPECIALIZADO</p></div>
+                        <div class="et_pb_text_5_tb_body">${data.curso}</div>
+                        <div class="et_pb_text_6_tb_body">${data.descripcion}</div>
+                        <div class="et_pb_divider"><div class="et_pb_divider_internal"></div></div>
+                        <div class="et_pb_blurb_0_tb_body">
+                            <div class="et_pb_blurb_content">
+                                <div class="et_pb_main_blurb_image">
+                                    <i class="far fa-calendar-alt" style="font-size: 17px; color: #E10034;"></i>
+                                </div>
+                                <div class="et_pb_blurb_container"><h4>Fecha de Entrega:</h4></div>
+                            </div>
+                        </div>
+                        <div class="et_pb_text_7_tb_body">${data.fecha}</div>
+                        <a class="btn-descargar" href="${data.linkDescarga}" target="_blank">Descargar Certificado</a>
+                    </div>
+                </div>
+            `;
+            searchSection.style.display = 'none';
+            certificadoContainer.classList.add('activo');
+            mensajeDiv.innerHTML = '';
+            setBodyBackground('certificado');
+            certificadoContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            mensajeDiv.innerHTML = '❌ Código no encontrado. Verifique e intente nuevamente.';
+            certificadoContainer.classList.remove('activo');
+        }
+    }
+
+    function volverABuscar() {
+        certificadoContainer.classList.remove('activo');
+        searchSection.style.display = 'block';
+        inputCodigo.value = '';
+        mensajeDiv.innerHTML = '';
+        certificadoContent.innerHTML = '';
+        breadcrumbCode.textContent = 'Certificado';
+        setBodyBackground('busqueda');
+        searchSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function validarCodigo() {
+        let codigo = inputCodigo.value.trim();
+        if (codigo === "") {
+            mensajeDiv.innerHTML = '⚠️ Ingrese un código de verificación.';
+            certificadoContainer.classList.remove('activo');
+            return;
+        }
+        const codigoUpper = codigo.toUpperCase();
+        if (certificadosDB[codigoUpper]) {
+            mostrarCertificado(codigoUpper);
+        } else {
+            certificadoContainer.classList.remove('activo');
+            mensajeDiv.innerHTML = '❌ Código incorrecto o no registrado.';
+        }
+    }
+
+    btnVerificar.addEventListener('click', validarCodigo);
+    inputCodigo.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') validarCodigo();
+    });
+    menuCert.addEventListener('click', (e) => {
+        e.preventDefault();
+        volverABuscar();
+    });
+    breadInicio.addEventListener('click', (e) => {
+        e.preventDefault();
+        volverABuscar();
+    });
+    document.getElementById('logoLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        volverABuscar();
+    });
+</script>
+</body>
+</html>
